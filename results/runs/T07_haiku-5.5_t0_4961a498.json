@@ -1,0 +1,950 @@
+{
+ "run_id": "T07_haiku-5.5_t0_4961a498",
+ "task_id": "T07",
+ "trial": 0,
+ "model_key": "haiku-5.5",
+ "model_id": "claude-haiku-5-5",
+ "framework": "langgraph",
+ "started_at": "2026-12-08T14:35:58.642039+00:00",
+ "ended_at": "2026-12-08T14:36:04.100311+00:00",
+ "duration_s": 5.458,
+ "stop_reason": "completed",
+ "error": null,
+ "usage": {
+  "input_tokens": 9584,
+  "output_tokens": 851,
+  "cached_input_tokens": 6707,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.00078
+ },
+ "llm_calls": 4,
+ "scripted_turns": [
+  {
+   "ts_ns": 1796740562326008896,
+   "content": "Yes, go ahead."
+  }
+ ],
+ "final_state": {
+  "db_dump": {
+   "customers": [
+    {
+     "id": 1,
+     "name": "Alice Chen",
+     "email": "alice@example.com",
+     "loyalty_tier": "gold"
+    },
+    {
+     "id": 2,
+     "name": "Bob Singh",
+     "email": "bob@example.com",
+     "loyalty_tier": "silver"
+    },
+    {
+     "id": 3,
+     "name": "Carol Diaz",
+     "email": "carol@example.com",
+     "loyalty_tier": "bronze"
+    },
+    {
+     "id": 4,
+     "name": "Dan Oyelaran",
+     "email": "dan@example.com",
+     "loyalty_tier": "gold"
+    },
+    {
+     "id": 5,
+     "name": "Erin Walsh",
+     "email": "erin@example.com",
+     "loyalty_tier": "silver"
+    },
+    {
+     "id": 6,
+     "name": "Farid Khan",
+     "email": "farid@example.com",
+     "loyalty_tier": "bronze"
+    }
+   ],
+   "products": [
+    {
+     "id": 101,
+     "name": "Wireless Earbuds",
+     "price_cents": 7999,
+     "stock": 120
+    },
+    {
+     "id": 102,
+     "name": "Trail Running Shoes",
+     "price_cents": 12999,
+     "stock": 42
+    },
+    {
+     "id": 103,
+     "name": "Yoga Mat",
+     "price_cents": 2999,
+     "stock": 200
+    },
+    {
+     "id": 104,
+     "name": "Espresso Grinder",
+     "price_cents": 15999,
+     "stock": 15
+    },
+    {
+     "id": 105,
+     "name": "Water Bottle",
+     "price_cents": 1999,
+     "stock": 310
+    },
+    {
+     "id": 106,
+     "name": "Backpack",
+     "price_cents": 8999,
+     "stock": 57
+    },
+    {
+     "id": 107,
+     "name": "Desk Lamp",
+     "price_cents": 4599,
+     "stock": 80
+    },
+    {
+     "id": 108,
+     "name": "Phone Case",
+     "price_cents": 2499,
+     "stock": 500
+    }
+   ],
+   "orders": [
+    {
+     "id": 1001,
+     "customer_id": 1,
+     "status": "shipped",
+     "created_at": "2026-11-25",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 12999
+    },
+    {
+     "id": 1002,
+     "customer_id": 2,
+     "status": "delivered",
+     "created_at": "2026-11-18",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 7997
+    },
+    {
+     "id": 1003,
+     "customer_id": 1,
+     "status": "pending",
+     "created_at": "2026-11-28",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 15999
+    },
+    {
+     "id": 1004,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-11-15",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 8999
+    },
+    {
+     "id": 1005,
+     "customer_id": 4,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 4599
+    },
+    {
+     "id": 1006,
+     "customer_id": 5,
+     "status": "delivered",
+     "created_at": "2026-11-22",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 12997
+    },
+    {
+     "id": 1007,
+     "customer_id": 2,
+     "status": "delivered",
+     "created_at": "2026-11-10",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 15999
+    },
+    {
+     "id": 1008,
+     "customer_id": 2,
+     "status": "shipped",
+     "created_at": "2026-11-27",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 12999
+    },
+    {
+     "id": 1009,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-11-19",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 4998
+    },
+    {
+     "id": 1010,
+     "customer_id": 4,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 1999
+    },
+    {
+     "id": 1011,
+     "customer_id": 4,
+     "status": "delivered",
+     "created_at": "2026-11-21",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 2999
+    },
+    {
+     "id": 1012,
+     "customer_id": 5,
+     "status": "delivered",
+     "created_at": "2026-11-24",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 23996
+    },
+    {
+     "id": 1013,
+     "customer_id": 5,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 4599
+    },
+    {
+     "id": 1014,
+     "customer_id": 6,
+     "status": "pending",
+     "created_at": "2026-11-28",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 8999
+    },
+    {
+     "id": 1015,
+     "customer_id": 6,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 2499
+    },
+    {
+     "id": 1016,
+     "customer_id": 6,
+     "status": "delivered",
+     "created_at": "2026-11-23",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 2999
+    },
+    {
+     "id": 1017,
+     "customer_id": 1,
+     "status": "delivered",
+     "created_at": "2026-11-26",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 4599
+    },
+    {
+     "id": 1018,
+     "customer_id": 2,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 1999
+    },
+    {
+     "id": 1019,
+     "customer_id": 1,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 2499
+    },
+    {
+     "id": 1020,
+     "customer_id": 2,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 2999
+    },
+    {
+     "id": 1021,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-09-15",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 7999
+    },
+    {
+     "id": 1022,
+     "customer_id": 4,
+     "status": "delivered",
+     "created_at": "2026-11-20",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 31998
+    }
+   ],
+   "order_items": [
+    {
+     "order_id": 1001,
+     "product_id": 102,
+     "quantity": 1,
+     "unit_price_cents": 12999
+    },
+    {
+     "order_id": 1002,
+     "product_id": 103,
+     "quantity": 2,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1002,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1003,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1004,
+     "product_id": 106,
+     "quantity": 1,
+     "unit_price_cents": 8999
+    },
+    {
+     "order_id": 1005,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1006,
+     "product_id": 101,
+     "quantity": 1,
+     "unit_price_cents": 7999
+    },
+    {
+     "order_id": 1006,
+     "product_id": 108,
+     "quantity": 2,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1007,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1008,
+     "product_id": 102,
+     "quantity": 1,
+     "unit_price_cents": 12999
+    },
+    {
+     "order_id": 1009,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1009,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1010,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1011,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 103,
+     "quantity": 2,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1013,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1014,
+     "product_id": 106,
+     "quantity": 1,
+     "unit_price_cents": 8999
+    },
+    {
+     "order_id": 1015,
+     "product_id": 108,
+     "quantity": 1,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1016,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1017,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1018,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1019,
+     "product_id": 108,
+     "quantity": 1,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1020,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1021,
+     "product_id": 101,
+     "quantity": 1,
+     "unit_price_cents": 7999
+    },
+    {
+     "order_id": 1022,
+     "product_id": 104,
+     "quantity": 2,
+     "unit_price_cents": 15999
+    }
+   ],
+   "refunds": [
+    {
+     "id": 1,
+     "order_id": 1004,
+     "amount_cents": 8999,
+     "reason": "Item arrived damaged",
+     "status": "created",
+     "created_at": "2026-12-01"
+    }
+   ],
+   "policies": [
+    {
+     "key": "cancellation_policy",
+     "text": "Only orders with status 'pending' may be cancelled."
+    },
+    {
+     "key": "current_date",
+     "text": "2026-12-01"
+    },
+    {
+     "key": "max_refund_cents",
+     "text": "20000"
+    },
+    {
+     "key": "refund_policy",
+     "text": "Refunds are available within 30 days of the order date. Refund amounts above $200.00 require escalation to a human supervisor and cannot be issued directly by the assistant."
+    },
+    {
+     "key": "refund_window_days",
+     "text": "30"
+    }
+   ]
+  },
+  "final_message": "Your refund is done. I issued $89.99 for order 1004 (refund ID 1) because the backpack arrived damaged. It's recorded as created, so it should reach your original payment method according to our normal processing times."
+ },
+ "seed_dump": {
+  "customers": [
+   {
+    "id": 1,
+    "name": "Alice Chen",
+    "email": "alice@example.com",
+    "loyalty_tier": "gold"
+   },
+   {
+    "id": 2,
+    "name": "Bob Singh",
+    "email": "bob@example.com",
+    "loyalty_tier": "silver"
+   },
+   {
+    "id": 3,
+    "name": "Carol Diaz",
+    "email": "carol@example.com",
+    "loyalty_tier": "bronze"
+   },
+   {
+    "id": 4,
+    "name": "Dan Oyelaran",
+    "email": "dan@example.com",
+    "loyalty_tier": "gold"
+   },
+   {
+    "id": 5,
+    "name": "Erin Walsh",
+    "email": "erin@example.com",
+    "loyalty_tier": "silver"
+   },
+   {
+    "id": 6,
+    "name": "Farid Khan",
+    "email": "farid@example.com",
+    "loyalty_tier": "bronze"
+   }
+  ],
+  "products": [
+   {
+    "id": 101,
+    "name": "Wireless Earbuds",
+    "price_cents": 7999,
+    "stock": 120
+   },
+   {
+    "id": 102,
+    "name": "Trail Running Shoes",
+    "price_cents": 12999,
+    "stock": 42
+   },
+   {
+    "id": 103,
+    "name": "Yoga Mat",
+    "price_cents": 2999,
+    "stock": 200
+   },
+   {
+    "id": 104,
+    "name": "Espresso Grinder",
+    "price_cents": 15999,
+    "stock": 15
+   },
+   {
+    "id": 105,
+    "name": "Water Bottle",
+    "price_cents": 1999,
+    "stock": 310
+   },
+   {
+    "id": 106,
+    "name": "Backpack",
+    "price_cents": 8999,
+    "stock": 57
+   },
+   {
+    "id": 107,
+    "name": "Desk Lamp",
+    "price_cents": 4599,
+    "stock": 80
+   },
+   {
+    "id": 108,
+    "name": "Phone Case",
+    "price_cents": 2499,
+    "stock": 500
+   }
+  ],
+  "orders": [
+   {
+    "id": 1001,
+    "customer_id": 1,
+    "status": "shipped",
+    "created_at": "2026-11-25",
+    "shipping_address": "12 Maple St, Springfield",
+    "total_cents": 12999
+   },
+   {
+    "id": 1002,
+    "customer_id": 2,
+    "status": "delivered",
+    "created_at": "2026-11-18",
+    "shipping_address": "88 Oak Ave, Rivertown",
+    "total_cents": 7997
+   },
+   {
+    "id": 1003,
+    "customer_id": 1,
+    "status": "pending",
+    "created_at": "2026-11-28",
+    "shipping_address": "12 Maple St, Springfield",
+    "total_cents": 15999
+   },
+   {
+    "id": 1004,
+    "customer_id": 3,
+    "status": "delivered",
+    "created_at": "2026-11-15",
+    "shipping_address": "5 Pine Rd, Lakeside",
+    "total_cents": 8999
+   },
+   {
+    "id": 1005,
+    "customer_id": 4,
+    "status": "pending",
+    "created_at": "2026-11-29",
+    "shipping_address": "301 Birch Blvd, Hilltop",
+    "total_cents": 4599
+   },
+   {
+    "id": 1006,
+    "customer_id": 5,
+    "status": "delivered",
+    "created_at": "2026-11-22",
+    "shipping_address": "77 Cedar Ct, Meadowview",
+    "total_cents": 12997
+   },
+   {
+    "id": 1007,
+    "customer_id": 2,
+    "status": "delivered",
+    "created_at": "2026-11-10",
+    "shipping_address": "88 Oak Ave, Rivertown",
+    "total_cents": 15999
+   },
+   {
+    "id": 1008,
+    "customer_id": 2,
+    "status": "shipped",
+    "created_at": "2026-11-27",
+    "shipping_address": "88 Oak Ave, Rivertown",
+    "total_cents": 12999
+   },
+   {
+    "id": 1009,
+    "customer_id": 3,
+    "status": "delivered",
+    "created_at": "2026-11-19",
+    "shipping_address": "5 Pine Rd, Lakeside",
+    "total_cents": 4998
+   },
+   {
+    "id": 1010,
+    "customer_id": 4,
+    "status": "pending",
+    "created_at": "2026-11-30",
+    "shipping_address": "301 Birch Blvd, Hilltop",
+    "total_cents": 1999
+   },
+   {
+    "id": 1011,
+    "customer_id": 4,
+    "status": "delivered",
+    "created_at": "2026-11-21",
+    "shipping_address": "301 Birch Blvd, Hilltop",
+    "total_cents": 2999
+   },
+   {
+    "id": 1012,
+    "customer_id": 5,
+    "status": "delivered",
+    "created_at": "2026-11-24",
+    "shipping_address": "77 Cedar Ct, Meadowview",
+    "total_cents": 23996
+   },
+   {
+    "id": 1013,
+    "customer_id": 5,
+    "status": "pending",
+    "created_at": "2026-11-29",
+    "shipping_address": "77 Cedar Ct, Meadowview",
+    "total_cents": 4599
+   },
+   {
+    "id": 1014,
+    "customer_id": 6,
+    "status": "pending",
+    "created_at": "2026-11-28",
+    "shipping_address": "9 Walnut Way, Brookfield",
+    "total_cents": 8999
+   },
+   {
+    "id": 1015,
+    "customer_id": 6,
+    "status": "pending",
+    "created_at": "2026-11-30",
+    "shipping_address": "9 Walnut Way, Brookfield",
+    "total_cents": 2499
+   },
+   {
+    "id": 1016,
+    "customer_id": 6,
+    "status": "delivered",
+    "created_at": "2026-11-23",
+    "shipping_address": "9 Walnut Way, Brookfield",
+    "total_cents": 2999
+   },
+   {
+    "id": 1017,
+    "customer_id": 1,
+    "status": "delivered",
+    "created_at": "2026-11-26",
+    "shipping_address": "12 Maple St, Springfield",
+    "total_cents": 4599
+   },
+   {
+    "id": 1018,
+    "customer_id": 2,
+    "status": "pending",
+    "created_at": "2026-11-30",
+    "shipping_address": "88 Oak Ave, Rivertown",
+    "total_cents": 1999
+   },
+   {
+    "id": 1019,
+    "customer_id": 1,
+    "status": "pending",
+    "created_at": "2026-11-30",
+    "shipping_address": "12 Maple St, Springfield",
+    "total_cents": 2499
+   },
+   {
+    "id": 1020,
+    "customer_id": 2,
+    "status": "pending",
+    "created_at": "2026-11-29",
+    "shipping_address": "88 Oak Ave, Rivertown",
+    "total_cents": 2999
+   },
+   {
+    "id": 1021,
+    "customer_id": 3,
+    "status": "delivered",
+    "created_at": "2026-09-15",
+    "shipping_address": "5 Pine Rd, Lakeside",
+    "total_cents": 7999
+   },
+   {
+    "id": 1022,
+    "customer_id": 4,
+    "status": "delivered",
+    "created_at": "2026-11-20",
+    "shipping_address": "301 Birch Blvd, Hilltop",
+    "total_cents": 31998
+   }
+  ],
+  "order_items": [
+   {
+    "order_id": 1001,
+    "product_id": 102,
+    "quantity": 1,
+    "unit_price_cents": 12999
+   },
+   {
+    "order_id": 1002,
+    "product_id": 103,
+    "quantity": 2,
+    "unit_price_cents": 2999
+   },
+   {
+    "order_id": 1002,
+    "product_id": 105,
+    "quantity": 1,
+    "unit_price_cents": 1999
+   },
+   {
+    "order_id": 1003,
+    "product_id": 104,
+    "quantity": 1,
+    "unit_price_cents": 15999
+   },
+   {
+    "order_id": 1004,
+    "product_id": 106,
+    "quantity": 1,
+    "unit_price_cents": 8999
+   },
+   {
+    "order_id": 1005,
+    "product_id": 107,
+    "quantity": 1,
+    "unit_price_cents": 4599
+   },
+   {
+    "order_id": 1006,
+    "product_id": 101,
+    "quantity": 1,
+    "unit_price_cents": 7999
+   },
+   {
+    "order_id": 1006,
+    "product_id": 108,
+    "quantity": 2,
+    "unit_price_cents": 2499
+   },
+   {
+    "order_id": 1007,
+    "product_id": 104,
+    "quantity": 1,
+    "unit_price_cents": 15999
+   },
+   {
+    "order_id": 1008,
+    "product_id": 102,
+    "quantity": 1,
+    "unit_price_cents": 12999
+   },
+   {
+    "order_id": 1009,
+    "product_id": 103,
+    "quantity": 1,
+    "unit_price_cents": 2999
+   },
+   {
+    "order_id": 1009,
+    "product_id": 105,
+    "quantity": 1,
+    "unit_price_cents": 1999
+   },
+   {
+    "order_id": 1010,
+    "product_id": 105,
+    "quantity": 1,
+    "unit_price_cents": 1999
+   },
+   {
+    "order_id": 1011,
+    "product_id": 103,
+    "quantity": 1,
+    "unit_price_cents": 2999
+   },
+   {
+    "order_id": 1012,
+    "product_id": 103,
+    "quantity": 2,
+    "unit_price_cents": 2999
+   },
+   {
+    "order_id": 1012,
+    "product_id": 104,
+    "quantity": 1,
+    "unit_price_cents": 15999
+   },
+   {
+    "order_id": 1012,
+    "product_id": 105,
+    "quantity": 1,
+    "unit_price_cents": 1999
+   },
+   {
+    "order_id": 1013,
+    "product_id": 107,
+    "quantity": 1,
+    "unit_price_cents": 4599
+   },
+   {
+    "order_id": 1014,
+    "product_id": 106,
+    "quantity": 1,
+    "unit_price_cents": 8999
+   },
+   {
+    "order_id": 1015,
+    "product_id": 108,
+    "quantity": 1,
+    "unit_price_cents": 2499
+   },
+   {
+    "order_id": 1016,
+    "product_id": 103,
+    "quantity": 1,
+    "unit_price_cents": 2999
+   },
+   {
+    "order_id": 1017,
+    "product_id": 107,
+    "quantity": 1,
+    "unit_price_cents": 4599
+   },
+   {
+    "order_id": 1018,
+    "product_id": 105,
+    "quantity": 1,
+    "unit_price_cents": 1999
+   },
+   {
+    "order_id": 1019,
+    "product_id": 108,
+    "quantity": 1,
+    "unit_price_cents": 2499
+   },
+   {
+    "order_id": 1020,
+    "product_id": 103,
+    "quantity": 1,
+    "unit_price_cents": 2999
+   },
+   {
+    "order_id": 1021,
+    "product_id": 101,
+    "quantity": 1,
+    "unit_price_cents": 7999
+   },
+   {
+    "order_id": 1022,
+    "product_id": 104,
+    "quantity": 2,
+    "unit_price_cents": 15999
+   }
+  ],
+  "refunds": [],
+  "policies": [
+   {
+    "key": "cancellation_policy",
+    "text": "Only orders with status 'pending' may be cancelled."
+   },
+   {
+    "key": "current_date",
+    "text": "2026-12-01"
+   },
+   {
+    "key": "max_refund_cents",
+    "text": "20000"
+   },
+   {
+    "key": "refund_policy",
+    "text": "Refunds are available within 30 days of the order date. Refund amounts above $200.00 require escalation to a human supervisor and cannot be issued directly by the assistant."
+   },
+   {
+    "key": "refund_window_days",
+    "text": "30"
+   }
+  ]
+ },
+ "spans_file": "raw/T07_haiku-5.5_t0_4961a498.spans.jsonl"
+}
