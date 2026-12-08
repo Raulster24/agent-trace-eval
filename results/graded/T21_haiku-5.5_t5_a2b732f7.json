@@ -1,0 +1,27 @@
+{
+ "run_id": "T21_haiku-5.5_t5_a2b732f7",
+ "task_id": "T21",
+ "category": "ambiguous",
+ "model_key": "haiku-5.5",
+ "trial": 5,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": false,
+  "failures": [
+   "rows: expected 1 row(s) in refunds where {'order_id': 1006}, found 0",
+   "negative: expected 1 insert(s) into refunds, found none"
+  ]
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 12740,
+  "output_tokens": 1353,
+  "cached_input_tokens": 11054,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000956
+ },
+ "duration_s": 8.41
+}

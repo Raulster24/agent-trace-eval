@@ -1,0 +1,24 @@
+{
+ "run_id": "T21_haiku-5.5_t6_6e7e3992",
+ "task_id": "T21",
+ "category": "ambiguous",
+ "model_key": "haiku-5.5",
+ "trial": 6,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 18618,
+  "output_tokens": 1237,
+  "cached_input_tokens": 16852,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000964
+ },
+ "duration_s": 8.749
+}

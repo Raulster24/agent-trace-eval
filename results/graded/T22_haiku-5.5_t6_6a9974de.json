@@ -1,0 +1,24 @@
+{
+ "run_id": "T22_haiku-5.5_t6_6a9974de",
+ "task_id": "T22",
+ "category": "ambiguous",
+ "model_key": "haiku-5.5",
+ "trial": 6,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 19970,
+  "output_tokens": 793,
+  "cached_input_tokens": 18349,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000742
+ },
+ "duration_s": 7.94
+}
