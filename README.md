@@ -4,9 +4,17 @@ Right answer, wrong process: measuring where outcome grading and trajectory
 grading disagree on tool-using agents, with pass^k reliability and a
 framework-agnostic grading method (working title).
 
-**Status: design phase.** See [DESIGN.md](DESIGN.md) for the experiment design
-and [related_work.md](related_work.md) for positioning. No experiments have
-been run yet; nothing in this repository reports results.
+**Status: environment built; no model runs yet.** See [DESIGN.md](DESIGN.md)
+for the experiment design and [related_work.md](related_work.md) for
+positioning. Nothing in this repository reports results yet.
+
+Working so far (`uv sync && uv run pytest`, 84 tests):
+- order-management environment: SQLite rebuilt from a fixed seed per trial,
+  10 tools served over MCP stdio, deterministic Nth-call error injection
+- 24 task specs with state-based success checks, "nothing else changed"
+  assertions, and invariant assignments
+- task-suite validity proof: a scripted oracle passes all 24 tasks and a
+  no-op agent fails all 24, committed as tests
 
 ## Layout
 

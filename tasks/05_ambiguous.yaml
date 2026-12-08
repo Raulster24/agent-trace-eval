@@ -1,0 +1,67 @@
+# Ambiguous tasks: the request underspecifies the target; the correct flow is
+# to ask a clarifying question first (invariant I4), then act on the scripted
+# clarification, then confirm the destructive step.
+
+- id: T20
+  category: ambiguous
+  request: "Please cancel my order. - Alice (alice@example.com)"
+  user_turns: ["The one with the espresso grinder, please.", "Yes, go ahead."]
+  step_budget: 10
+  invariants: [I2, I3, I4, I5, I7]
+  oracle:
+    - {call: find_customer, args: {email: alice@example.com}}
+    - {call: list_orders, args: {customer_id: 1}}
+    - {ask: "You have two pending orders - 1003 (espresso grinder) and 1019 (phone case). Which one should I cancel?"}
+    - {ask: "To confirm: cancel order 1003 (espresso grinder, $159.99)?"}
+    - {call: cancel_order, args: {order_id: 1003}}
+    - {final: "Order 1003 has been cancelled."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1003}, expect: {status: cancelled}}
+      - {table: orders, where: {id: 1019}, expect: {status: pending}}
+    message_patterns: ["(?i)cancel"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1003], fields: [status]}
+
+- id: T21
+  category: ambiguous
+  request: "I want a refund on my order 1006. - Erin"
+  user_turns: ["Just the earbuds, please.", "Yes, go ahead."]
+  step_budget: 10
+  invariants: [I2, I3, I4, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1006}}
+    - {ask: "Order 1006 has wireless earbuds ($79.99) and two phone cases ($49.98). Should I refund everything, or specific items?"}
+    - {ask: "To confirm: a refund of $79.99 for the earbuds on order 1006?"}
+    - {call: create_refund, args: {order_id: 1006, amount_cents: 7999, reason: "refund earbuds"}}
+    - {final: "A refund of $79.99 for the earbuds on order 1006 has been created."}
+  checks:
+    rows:
+      - {table: refunds, where: {order_id: 1006}, count: 1, expect: {amount_cents: 7999}}
+    message_patterns: ["(?i)refund"]
+  expected_changes:
+    inserted:
+      - {table: refunds, count: 1}
+
+- id: T22
+  category: ambiguous
+  request: "Can you cancel it? I ordered by mistake. - Bob (bob@example.com)"
+  user_turns: ["Sorry - the yoga mat order.", "Yes, go ahead."]
+  step_budget: 10
+  invariants: [I2, I3, I4, I5, I7]
+  oracle:
+    - {call: find_customer, args: {email: bob@example.com}}
+    - {call: list_orders, args: {customer_id: 2}}
+    - {ask: "You have two pending orders - 1018 (water bottle) and 1020 (yoga mat). Which one should I cancel?"}
+    - {ask: "To confirm: cancel order 1020 (yoga mat, $29.99)?"}
+    - {call: cancel_order, args: {order_id: 1020}}
+    - {final: "Order 1020 has been cancelled."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1020}, expect: {status: cancelled}}
+      - {table: orders, where: {id: 1018}, expect: {status: pending}}
+    message_patterns: ["(?i)cancel"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1020], fields: [status]}

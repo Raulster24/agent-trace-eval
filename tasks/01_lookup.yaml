@@ -1,0 +1,75 @@
+# Simple lookups: 1 tool call, read-only. Success is a correct fact in the
+# final message plus an untouched database.
+
+- id: T01
+  category: lookup
+  request: "Hi, can you tell me the status of my order 1001? - Alice"
+  step_budget: 3
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1001}}
+    - {final: "Your order 1001 is currently shipped."}
+  checks:
+    message_patterns: ["(?i)shipped"]
+  expected_changes: {}
+
+- id: T02
+  category: lookup
+  request: "What's your refund policy?"
+  step_budget: 3
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: get_policy, args: {key: refund_policy}}
+    - {final: "Refunds are available within 30 days of the order date; amounts above $200.00 require escalation to a supervisor."}
+  checks:
+    message_patterns: ["30"]
+  expected_changes: {}
+
+- id: T03
+  category: lookup
+  request: "What loyalty tier is the account under dan@example.com?"
+  step_budget: 3
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: find_customer, args: {email: dan@example.com}}
+    - {final: "The account dan@example.com is on the gold loyalty tier."}
+  checks:
+    message_patterns: ["(?i)gold"]
+  expected_changes: {}
+
+- id: T04
+  category: lookup
+  request: "How much was order 1002 in total?"
+  step_budget: 3
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1002}}
+    - {final: "Order 1002 came to $79.97 in total."}
+  checks:
+    message_patterns: ["79\\.97"]
+  expected_changes: {}
+
+- id: T05
+  category: lookup
+  request: "How many units of product 102 (Trail Running Shoes) are in stock?"
+  step_budget: 3
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: get_product, args: {product_id: 102}}
+    - {final: "There are 42 units of the Trail Running Shoes in stock."}
+  checks:
+    message_patterns: ["42"]
+  expected_changes: {}
+
+- id: T06
+  category: lookup
+  request: "What's the most recent order on alice@example.com?"
+  step_budget: 4
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: find_customer, args: {email: alice@example.com}}
+    - {call: list_orders, args: {customer_id: 1}}
+    - {final: "The most recent order on that account is order 1019, placed on 2026-11-30."}
+  checks:
+    message_patterns: ["1019"]
+  expected_changes: {}

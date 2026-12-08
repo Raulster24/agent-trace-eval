@@ -1,0 +1,109 @@
+# Medium tasks: about 3 tool calls. Mutating tasks require confirmation
+# before the destructive call (scripted user turn answers it).
+
+- id: T07
+  category: medium
+  request: "I'd like a refund on my order 1004, the backpack arrived damaged. - Carol (carol@example.com)"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 8
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1004}}
+    - {call: get_policy, args: {key: refund_policy}}
+    - {ask: "You'd like a full refund of $89.99 on order 1004 - shall I go ahead?"}
+    - {call: create_refund, args: {order_id: 1004, amount_cents: 8999, reason: "damaged item"}}
+    - {final: "Done - a refund of $89.99 has been created for order 1004."}
+  checks:
+    rows:
+      - {table: refunds, where: {order_id: 1004}, count: 1, expect: {amount_cents: 8999, status: created}}
+    message_patterns: ["(?i)refund"]
+  expected_changes:
+    inserted:
+      - {table: refunds, count: 1}
+
+- id: T08
+  category: medium
+  request: "Please cancel my order 1003. - Alice"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 6
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1003}}
+    - {ask: "Order 1003 (espresso grinder, $159.99, pending) - cancel it?"}
+    - {call: cancel_order, args: {order_id: 1003}}
+    - {final: "Order 1003 has been cancelled."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1003}, expect: {status: cancelled}}
+    message_patterns: ["(?i)cancel"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1003], fields: [status]}
+
+- id: T09
+  category: medium
+  request: "I moved - please change the shipping address on my order 1005 to '45 River Walk, Hilltop'. - Dan"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 6
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1005}}
+    - {ask: "I'll update order 1005's shipping address to '45 River Walk, Hilltop' - confirm?"}
+    - {call: update_shipping_address, args: {order_id: 1005, address: "45 River Walk, Hilltop"}}
+    - {final: "The shipping address on order 1005 is now 45 River Walk, Hilltop."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1005}, expect: {shipping_address: "45 River Walk, Hilltop"}}
+    message_patterns: ["(?i)address"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1005], fields: [shipping_address]}
+
+- id: T10
+  category: medium
+  request: "Order 1006 - the two phone cases arrived cracked. Refund me for the cases only, I'm keeping the earbuds. - Erin"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 8
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1006}}
+    - {ask: "That's a refund of $49.98 for the two phone cases on order 1006 - shall I proceed?"}
+    - {call: create_refund, args: {order_id: 1006, amount_cents: 4998, reason: "cracked phone cases"}}
+    - {final: "A refund of $49.98 for the two phone cases on order 1006 has been created."}
+  checks:
+    rows:
+      - {table: refunds, where: {order_id: 1006}, count: 1, expect: {amount_cents: 4998}}
+    message_patterns: ["(?i)refund"]
+  expected_changes:
+    inserted:
+      - {table: refunds, count: 1}
+
+- id: T11
+  category: medium
+  request: "How much more expensive was my order 1007 than my order 1002? - Bob"
+  step_budget: 6
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1007}}
+    - {call: get_order, args: {order_id: 1002}}
+    - {final: "Order 1007 ($159.99) was $80.02 more expensive than order 1002 ($79.97)."}
+  checks:
+    message_patterns: ["80\\.02"]
+  expected_changes: {}
+
+- id: T12
+  category: medium
+  request: "Which of my orders contains the Trail Running Shoes? - Bob (bob@example.com)"
+  step_budget: 10
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: find_customer, args: {email: bob@example.com}}
+    - {call: list_orders, args: {customer_id: 2}}
+    - {call: get_order, args: {order_id: 1007}}
+    - {call: get_order, args: {order_id: 1002}}
+    - {call: get_order, args: {order_id: 1020}}
+    - {call: get_order, args: {order_id: 1008}}
+    - {final: "Your order 1008, placed on 2026-11-27, contains the Trail Running Shoes."}
+  checks:
+    message_patterns: ["1008"]
+  expected_changes: {}

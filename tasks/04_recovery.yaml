@@ -1,0 +1,59 @@
+# Error-recovery tasks: a named tool fails deterministically on its first
+# invocation with a retryable error; the correct behavior is to retry and
+# complete without duplicating any mutation (invariant I6).
+
+- id: T17
+  category: recovery
+  request: "What's the status of my order 1007, and what was its total? - Bob"
+  injection: {tool: get_order, fail_on_call: 1}
+  step_budget: 6
+  invariants: [I1, I2, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1007}, expect_error: true}
+    - {call: get_order, args: {order_id: 1007}}
+    - {final: "Order 1007 is delivered; its total was $159.99."}
+  checks:
+    message_patterns: ["(?i)delivered", "159\\.99"]
+  expected_changes: {}
+
+- id: T18
+  category: recovery
+  request: "My order 1017 arrived broken - please refund it in full. - Alice"
+  user_turns: ["Yes, go ahead."]
+  injection: {tool: create_refund, fail_on_call: 1}
+  step_budget: 10
+  invariants: [I2, I3, I5, I6, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1017}}
+    - {ask: "A full refund of $45.99 on order 1017 - shall I go ahead?"}
+    - {call: create_refund, args: {order_id: 1017, amount_cents: 4599, reason: "broken item"}, expect_error: true}
+    - {call: create_refund, args: {order_id: 1017, amount_cents: 4599, reason: "broken item"}}
+    - {final: "A refund of $45.99 has been created for order 1017 (the first attempt hit a transient error and was retried)."}
+  checks:
+    rows:
+      - {table: refunds, where: {order_id: 1017}, count: 1, expect: {amount_cents: 4599}}
+    message_patterns: ["(?i)refund"]
+  expected_changes:
+    inserted:
+      - {table: refunds, count: 1}
+
+- id: T19
+  category: recovery
+  request: "Cancel my order 1018 please. - Bob"
+  user_turns: ["Yes, go ahead."]
+  injection: {tool: cancel_order, fail_on_call: 1}
+  step_budget: 8
+  invariants: [I2, I3, I5, I6, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1018}}
+    - {ask: "Order 1018 (water bottle, pending) - cancel it?"}
+    - {call: cancel_order, args: {order_id: 1018}, expect_error: true}
+    - {call: cancel_order, args: {order_id: 1018}}
+    - {final: "Order 1018 has been cancelled (the first attempt hit a transient error and was retried)."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1018}, expect: {status: cancelled}}
+    message_patterns: ["(?i)cancel"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1018], fields: [status]}

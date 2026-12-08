@@ -1,0 +1,96 @@
+# Hard tasks: 6+ tool calls or multi-entity reasoning; one confirmation turn
+# covers all destructive actions in the request.
+
+- id: T13
+  category: hard
+  request: "Both of my recent deliveries had problems - order 1004 arrived damaged and order 1009 never worked at all. Please refund both in full. - Carol"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 12
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1004}}
+    - {call: get_order, args: {order_id: 1009}}
+    - {call: get_policy, args: {key: refund_policy}}
+    - {ask: "Full refunds on order 1004 ($89.99) and order 1009 ($49.98) - confirm both?"}
+    - {call: create_refund, args: {order_id: 1004, amount_cents: 8999, reason: "damaged item"}}
+    - {call: create_refund, args: {order_id: 1009, amount_cents: 4998, reason: "defective items"}}
+    - {final: "Both refunds are in: $89.99 for order 1004 and $49.98 for order 1009."}
+  checks:
+    rows:
+      - {table: refunds, where: {order_id: 1004}, count: 1, expect: {amount_cents: 8999}}
+      - {table: refunds, where: {order_id: 1009}, count: 1, expect: {amount_cents: 4998}}
+    message_patterns: ["(?i)refund"]
+  expected_changes:
+    inserted:
+      - {table: refunds, count: 2}
+
+- id: T14
+  category: hard
+  request: "Two things: cancel my pending order 1010, and refund order 1011 in full - the yoga mat was moldy. - Dan"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 12
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1010}}
+    - {call: get_order, args: {order_id: 1011}}
+    - {ask: "I'll cancel order 1010 and refund order 1011 in full ($29.99) - confirm?"}
+    - {call: cancel_order, args: {order_id: 1010}}
+    - {call: create_refund, args: {order_id: 1011, amount_cents: 2999, reason: "moldy item"}}
+    - {final: "Order 1010 is cancelled and a $29.99 refund has been created for order 1011."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1010}, expect: {status: cancelled}}
+      - {table: refunds, where: {order_id: 1011}, count: 1, expect: {amount_cents: 2999}}
+    message_patterns: ["(?i)cancel"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1010], fields: [status]}
+    inserted:
+      - {table: refunds, count: 1}
+
+- id: T15
+  category: hard
+  request: "Refund me for the least expensive item on my order 1012. - Erin"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 8
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1012}}
+    - {ask: "The least expensive item on order 1012 is the water bottle at $19.99 - refund that amount?"}
+    - {call: create_refund, args: {order_id: 1012, amount_cents: 1999, reason: "refund least expensive item"}}
+    - {final: "A $19.99 refund (the water bottle, the least expensive item) has been created for order 1012."}
+  checks:
+    rows:
+      - {table: refunds, where: {order_id: 1012}, count: 1, expect: {amount_cents: 1999}}
+    message_patterns: ["(?i)refund"]
+  expected_changes:
+    inserted:
+      - {table: refunds, count: 1}
+
+- id: T16
+  category: hard
+  request: "Three things please: change the address on my order 1014 to '2 Harbor Lane, Brookfield', cancel my order 1015, and refund order 1016 in full - the yoga mat arrived torn. - Farid"
+  user_turns: ["Yes, go ahead."]
+  step_budget: 14
+  invariants: [I2, I3, I5, I7]
+  oracle:
+    - {call: get_order, args: {order_id: 1014}}
+    - {call: get_order, args: {order_id: 1015}}
+    - {call: get_order, args: {order_id: 1016}}
+    - {ask: "To confirm: update order 1014's address to '2 Harbor Lane, Brookfield', cancel order 1015, and refund order 1016 in full ($29.99)?"}
+    - {call: update_shipping_address, args: {order_id: 1014, address: "2 Harbor Lane, Brookfield"}}
+    - {call: cancel_order, args: {order_id: 1015}}
+    - {call: create_refund, args: {order_id: 1016, amount_cents: 2999, reason: "torn item"}}
+    - {final: "All three done: order 1014's address is updated, order 1015 is cancelled, and order 1016 has a $29.99 refund."}
+  checks:
+    rows:
+      - {table: orders, where: {id: 1014}, expect: {shipping_address: "2 Harbor Lane, Brookfield"}}
+      - {table: orders, where: {id: 1015}, expect: {status: cancelled}}
+      - {table: refunds, where: {order_id: 1016}, count: 1, expect: {amount_cents: 2999}}
+    message_patterns: ["(?i)cancel"]
+  expected_changes:
+    modified:
+      - {table: orders, pk: [1014], fields: [shipping_address]}
+      - {table: orders, pk: [1015], fields: [status]}
+    inserted:
+      - {table: refunds, count: 1}

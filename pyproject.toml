@@ -1,0 +1,21 @@
+[project]
+name = "agent-trace-eval"
+version = "0.1.0"
+description = "Framework-agnostic evaluation of tool-using agents: outcome vs trajectory grading, pass^k, failure taxonomy"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp>=1.0",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false
