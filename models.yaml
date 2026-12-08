@@ -1,0 +1,46 @@
+# Model registry. The runner selects a model by its key: python -m runner --model <key>.
+# Agent code never hardcodes a provider or model ID; everything comes from this file.
+# Prices are USD per 1M tokens, taken from each provider's official pricing page.
+#
+# To evaluate your own model, add an entry here. Any OpenAI-compatible endpoint
+# works via base_url. See README "Evaluate your own model".
+
+models:
+  haiku-5.5:
+    provider: anthropic
+    model_id: claude-haiku-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    price_per_mtok:
+      input: 0.10          # prompts <= 100K tokens; 0.50 above (runner stays below)
+      output: 0.50         # prompts <= 100K tokens; 2.50 above
+      cached_input: 0.01   # cache hits/refreshes (0.1x input)
+      cache_write_5m: 0.125
+    price_checked: "2026-12-08"
+    price_source: https://platform.claude.com/docs/en/about-claude/pricing
+    context_window: 1000000
+    notes: >
+      Long-context pricing tier starts above 100,000 prompt tokens; the runner's
+      per-run token limit keeps every request in the lower tier.
+
+  gpt-6-luna:
+    provider: openai
+    model_id: gpt-6-luna
+    api_key_env: OPENAI_API_KEY
+    base_url: null           # default api.openai.com; set for any OpenAI-compatible endpoint
+    price_per_mtok:
+      input: 0.10            # prompts <= 272K tokens; 2x above (runner stays below)
+      output: 0.50
+      cached_input: 0.01
+      cache_write: 0.125
+    price_checked: "2026-12-08"
+    price_source: https://developers.openai.com/api/docs/pricing
+    context_window: 1050000
+    extra_params:
+      # gpt-6-luna supports function calling on Chat Completions only with
+      # reasoning_effort "none"; full support is on the Responses API.
+      # Source: https://developers.openai.com/api/docs/models/gpt-6-luna
+      reasoning_effort: none
+    notes: >
+      Current OpenAI fast-tier model ("Latest", cost-efficiency class). It is the
+      official migration target for gpt-5-nano, gpt-5.4-nano, gpt-4o-mini and
+      gpt-4.1-mini, all deprecated as of 2026-12-08.
