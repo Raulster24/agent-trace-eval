@@ -14,13 +14,13 @@ from __future__ import annotations
 import json
 import os
 
-from mcp.server.mcpserver import MCPServer
-from mcp.server.mcpserver.exceptions import ToolError as McpToolError
+from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError as McpToolError
 
 from env import db as dbmod
 from env.tools import Injection, ToolBox, ToolError
 
-mcp = MCPServer("order-management")
+mcp = FastMCP("order-management")
 
 
 def _call(name: str, args: dict) -> str:

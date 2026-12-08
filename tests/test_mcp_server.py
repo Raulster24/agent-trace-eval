@@ -50,10 +50,10 @@ async def _roundtrip(injection: dict | None = None):
 def test_stdio_roundtrip():
     names, order, cancel, bad = anyio.run(_roundtrip)
     assert len(names) == 10 and "create_refund" in names
-    assert not order.is_error
+    assert not order.isError
     assert json.loads(order.content[0].text)["status"] == "shipped"
-    assert not cancel.is_error
-    assert bad.is_error  # delivered order cannot be cancelled -> tool error
+    assert not cancel.isError
+    assert bad.isError  # delivered order cannot be cancelled -> tool error
 
 
 def test_stdio_injection_surfaces_as_error():
@@ -71,5 +71,5 @@ def test_stdio_injection_surfaces_as_error():
                     return first, second
 
     first, second = anyio.run(run)
-    assert first.is_error and "transient" in first.content[0].text
-    assert not second.is_error
+    assert first.isError and "transient" in first.content[0].text
+    assert not second.isError

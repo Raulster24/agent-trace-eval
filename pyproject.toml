@@ -4,13 +4,23 @@ version = "0.1.0"
 description = "Framework-agnostic evaluation of tool-using agents: outcome vs trajectory grading, pass^k, failure taxonomy"
 requires-python = ">=3.13"
 dependencies = [
+    "langchain-anthropic>=1.9.0",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openai>=1.8.8",
+    "langgraph>=1.2.25",
     "mcp>=1.0",
+    "openinference-instrumentation-langchain>=0.1.91",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
     "pyyaml>=6.0",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
+]
+viz = [
+    "arize-phoenix-otel>=0.17.3",
 ]
 
 [tool.pytest.ini_options]
