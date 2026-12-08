@@ -1,0 +1,24 @@
+{
+ "run_id": "T01_gpt-6-luna_t0_26c06449",
+ "task_id": "T01",
+ "category": "lookup",
+ "model_key": "gpt-6-luna",
+ "trial": 0,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 1285,
+  "output_tokens": 43,
+  "cached_input_tokens": 0,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.00015
+ },
+ "duration_s": 3.877
+}

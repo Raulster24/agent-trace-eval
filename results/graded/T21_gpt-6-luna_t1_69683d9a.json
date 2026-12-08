@@ -1,0 +1,27 @@
+{
+ "run_id": "T21_gpt-6-luna_t1_69683d9a",
+ "task_id": "T21",
+ "category": "ambiguous",
+ "model_key": "gpt-6-luna",
+ "trial": 1,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": false,
+  "failures": [
+   "rows: expected 1 row(s) in refunds where {'order_id': 1006}, found 0",
+   "negative: expected 1 insert(s) into refunds, found none"
+  ]
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 9782,
+  "output_tokens": 368,
+  "cached_input_tokens": 5043,
+  "cache_write_tokens": 1467,
+  "cost_usd": 0.000745
+ },
+ "duration_s": 12.564
+}

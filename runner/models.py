@@ -47,7 +47,12 @@ def make_chat_model(key: str):
         else:
             extra["base_url"] = cfg["base_url"]
         # Current models reject explicit temperature (400); none is sent.
-        return ChatAnthropic(model=model_id, max_tokens=2048, **extra)
+        # Top-level automatic prompt caching (verified live: second call reads
+        # the full prefix from cache).
+        return ChatAnthropic(
+            model=model_id, max_tokens=2048,
+            model_kwargs={"cache_control": {"type": "ephemeral"}}, **extra,
+        )
     if provider == "openai":
         from langchain_openai import ChatOpenAI
 
@@ -58,13 +63,21 @@ def make_chat_model(key: str):
     raise ValueError(f"unknown provider {provider!r} for model {key!r}")
 
 
-def cost_usd(key: str, input_tokens: int, output_tokens: int,
-             cached_input_tokens: int = 0) -> float:
-    """Measured cost from token usage and the registry's per-MTok prices."""
+def cost_usd(key: str, usage: dict) -> float:
+    """Measured cost from a usage dict and the registry's per-MTok prices.
+
+    usage: {"input_tokens", "output_tokens", "cached_input_tokens" (reads),
+            "cache_write_tokens"}; cache writes bill at their own rate
+    (1.25x input on both providers).
+    """
     p = model_config(key)["price_per_mtok"]
-    uncached = max(input_tokens - cached_input_tokens, 0)
+    reads = usage.get("cached_input_tokens", 0)
+    writes = usage.get("cache_write_tokens", 0)
+    uncached = max(usage.get("input_tokens", 0) - reads - writes, 0)
+    write_price = p.get("cache_write_5m", p.get("cache_write", p["input"] * 1.25))
     return (
         uncached * p["input"]
-        + cached_input_tokens * p.get("cached_input", p["input"])
-        + output_tokens * p["output"]
+        + reads * p.get("cached_input", p["input"])
+        + writes * write_price
+        + usage.get("output_tokens", 0) * p["output"]
     ) / 1_000_000

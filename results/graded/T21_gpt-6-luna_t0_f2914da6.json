@@ -1,0 +1,24 @@
+{
+ "run_id": "T21_gpt-6-luna_t0_f2914da6",
+ "task_id": "T21",
+ "category": "ambiguous",
+ "model_key": "gpt-6-luna",
+ "trial": 0,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 8566,
+  "output_tokens": 313,
+  "cached_input_tokens": 3397,
+  "cache_write_tokens": 1285,
+  "cost_usd": 0.000739
+ },
+ "duration_s": 12.304
+}

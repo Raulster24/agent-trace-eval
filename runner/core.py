@@ -33,6 +33,16 @@ MAX_TOKENS_PER_RUN = 100_000
 MAX_SECONDS_PER_RUN = 180
 
 
+def _leaf_exceptions(e: BaseException) -> list[BaseException]:
+    """Flatten (nested) ExceptionGroups to their leaf exceptions."""
+    if isinstance(e, BaseExceptionGroup):
+        leaves: list[BaseException] = []
+        for sub in e.exceptions:
+            leaves.extend(_leaf_exceptions(sub))
+        return leaves
+    return [e]
+
+
 def _text(content) -> str:
     """Flatten a message's content to plain text."""
     if isinstance(content, str):
@@ -49,7 +59,7 @@ def _text(content) -> str:
 
 
 def _usage_totals(messages) -> dict:
-    inp = out = cached = 0
+    inp = out = cached = written = 0
     for m in messages:
         if isinstance(m, AIMessage) and m.usage_metadata:
             u = m.usage_metadata
@@ -57,7 +67,9 @@ def _usage_totals(messages) -> dict:
             out += u.get("output_tokens", 0)
             details = u.get("input_token_details") or {}
             cached += details.get("cache_read", 0)
-    return {"input_tokens": inp, "output_tokens": out, "cached_input_tokens": cached}
+            written += details.get("cache_creation", 0)
+    return {"input_tokens": inp, "output_tokens": out,
+            "cached_input_tokens": cached, "cache_write_tokens": written}
 
 
 def _count_llm_calls(messages) -> int:
@@ -121,9 +133,9 @@ async def run_trial(task: dict, model_key: str, trial: int,
                     break
     except TimeoutError:
         stop_reason = "time_limit"
-    except Exception as e:  # infra vs agent separation happens in the full runner
+    except Exception as e:  # classified infra-vs-agent by the orchestrator
         stop_reason = "agent_error"
-        error = f"{type(e).__name__}: {e}"
+        error = "; ".join(f"{type(x).__name__}: {x}" for x in _leaf_exceptions(e))
     finally:
         provider.shutdown()
 
@@ -133,10 +145,7 @@ async def run_trial(task: dict, model_key: str, trial: int,
             final_message = _text(m.content)
             break
     usage = _usage_totals(messages)
-    usage["cost_usd"] = round(
-        cost_usd(model_key, usage["input_tokens"], usage["output_tokens"],
-                 usage["cached_input_tokens"]), 6
-    )
+    usage["cost_usd"] = round(cost_usd(model_key, usage), 6)
 
     conn = dbmod.connect(str(db_path))
     db_dump = dbmod.dump(conn)

@@ -24,6 +24,23 @@ def _iso(ns: int) -> str:
     return datetime.fromtimestamp(ns / 1e9, tz=timezone.utc).isoformat()
 
 
+def _output_text(attrs: dict) -> str:
+    """Assistant text from an LLM span. Two shapes exist in the wild:
+    plain string at ...message.content, or a list of content blocks at
+    ...message.contents.N.message_content.text (OpenAI, and Anthropic
+    multi-block replies)."""
+    text = attrs.get("llm.output_messages.0.message.content")
+    if isinstance(text, str) and text:
+        return text
+    prefix = "llm.output_messages.0.message.contents."
+    blocks: dict[int, str] = {}
+    for key, value in attrs.items():
+        if key.startswith(prefix) and key.endswith(".message_content.text"):
+            idx = int(key[len(prefix):].split(".")[0])
+            blocks[idx] = value
+    return "".join(blocks[i] for i in sorted(blocks))
+
+
 def _parse_tool_calls(attrs: dict) -> list[dict]:
     """Collect requested tool calls from an LLM span's output message attrs."""
     calls: dict[int, dict] = {}
@@ -75,7 +92,7 @@ def spans_to_events(spans: list[dict], scripted_turns: list[dict]) -> list[dict]
             for tc in tool_calls:
                 if not tc["malformed"]:
                     pending.append(tc)
-            output_text = attrs.get("llm.output_messages.0.message.content", "")
+            output_text = _output_text(attrs)
             input_value = str(attrs.get("input.value", ""))
             items.append(
                 (
@@ -121,20 +138,28 @@ def spans_to_events(spans: list[dict], scripted_turns: list[dict]) -> list[dict]
                     content = blocks
             except (json.JSONDecodeError, AttributeError):
                 pass
-            # Fallback: earliest unmatched requested call with this name.
+            # Match to the LLM-requested call (exact by id, else by name).
+            matched = None
             for i, tc in enumerate(pending):
                 if tc["name"] == name and (call_id is None or tc.get("id") == call_id):
                     if call_id is None:
                         call_id = tc.get("id")
-                    pending.pop(i)
+                    matched = pending.pop(i)
                     break
             if call_id is None:
                 counter += 1
                 call_id = f"unmatched_{counter}"
-            try:
-                arguments = json.loads(attrs.get("input.value", "null"))
-            except json.JSONDecodeError:
-                arguments = None
+            # Arguments: the LLM request carries the authoritative dict; the
+            # TOOL span's input.value degrades to a bare scalar for
+            # single-parameter tools, so it is only a fallback.
+            if matched is not None and isinstance(matched.get("arguments"), dict):
+                arguments = matched["arguments"]
+            else:
+                try:
+                    parsed = json.loads(str(attrs.get("input.value", "null")))
+                except json.JSONDecodeError:
+                    parsed = None
+                arguments = parsed if isinstance(parsed, dict) else {"_raw": attrs.get("input.value")}
             items.append(
                 (
                     span["start_time_ns"],

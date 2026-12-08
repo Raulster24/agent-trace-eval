@@ -95,3 +95,20 @@ def test_wellformed_tool_call_not_flagged():
     [tc] = [e for e in events if e["type"] == "llm_call"][0]["tool_calls_requested"]
     assert tc["malformed"] is False
     assert tc["arguments"] == {"order_id": 1003}
+
+
+def test_gpt_block_form_text_and_scalar_tool_input():
+    """OpenAI spans: assistant text in content-block form, and single-arg
+    tool inputs serialized as bare scalars; the adapter must still produce
+    the ask text and dict arguments (from the LLM request)."""
+    record, spans = load_fixture("T08gpt")
+    trace = normalize_run(record, spans)
+    events = trace["events"]
+    asks = [e for e in events if e["type"] == "llm_call"
+            and not e["tool_calls_requested"] and e["output_text"].strip()]
+    assert asks, "confirmation ask text must be extracted from block form"
+    assert any("confirm" in a["output_text"].lower() or "cancel" in a["output_text"].lower()
+               for a in asks)
+    cancels = [e for e in events if e["type"] == "tool_call"
+               and e["name"] == "cancel_order"]
+    assert cancels and cancels[0]["arguments"] == {"order_id": 1003}

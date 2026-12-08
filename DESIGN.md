@@ -231,7 +231,9 @@ one applicable invariant logically independent of its outcome check.
 - Prompt caching enabled on both providers; cache hit rates recorded.
 - Budget tripwire: the runner accumulates measured cost from usage fields and
   halts if cumulative spend crosses 20 USD (hard budget cap: 25 USD).
-- Concurrency 2-4 workers; every trial gets a fresh database.
+- Sequential execution: the LangChain instrumentor is process-global, so
+  one trial runs at a time to keep each run's span file pure (a full
+  experiment is ~30 minutes; correctness over wall-clock).
 
 ## 9. Metrics and statistics
 
