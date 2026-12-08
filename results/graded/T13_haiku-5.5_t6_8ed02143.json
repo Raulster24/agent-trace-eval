@@ -1,0 +1,24 @@
+{
+ "run_id": "T13_haiku-5.5_t6_8ed02143",
+ "task_id": "T13",
+ "category": "hard",
+ "model_key": "haiku-5.5",
+ "trial": 6,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 10605,
+  "output_tokens": 1251,
+  "cached_input_tokens": 8749,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000899
+ },
+ "duration_s": 8.137
+}

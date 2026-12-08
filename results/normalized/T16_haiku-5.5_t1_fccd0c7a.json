@@ -1,0 +1,840 @@
+{
+ "run_id": "T16_haiku-5.5_t1_fccd0c7a",
+ "task_id": "T16",
+ "trial": 1,
+ "model_key": "haiku-5.5",
+ "model_id": "claude-haiku-5-5",
+ "framework": "langgraph",
+ "started_at": "2026-12-08T14:43:15.575236+00:00",
+ "ended_at": "2026-12-08T14:43:22.690378+00:00",
+ "stop_reason": "completed",
+ "usage": {
+  "input_tokens": 11723,
+  "output_tokens": 1419,
+  "cached_input_tokens": 9503,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.001027
+ },
+ "events": [
+  {
+   "index": 0,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:43:15.919689+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "5a066a70220cc696",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "get_order",
+     "arguments": {
+      "order_id": 1014
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_order",
+     "arguments": {
+      "order_id": 1015
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_order",
+     "arguments": {
+      "order_id": 1016
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "refund_policy"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "refund_window_days"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "max_refund_cents"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "cancellation_policy"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "current_date"
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 1619,
+    "output_tokens": 563
+   }
+  },
+  {
+   "index": 1,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.161664+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "refund_policy"
+   },
+   "call_id": "toolu_018q4NHBmKBa6bGTCp2qfiCo"
+  },
+  {
+   "index": 2,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.162176+00:00",
+   "name": "get_order",
+   "arguments": {
+    "order_id": 1015
+   },
+   "call_id": "toolu_015doMKQzgx22QCsxUWTsuPi"
+  },
+  {
+   "index": 3,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.162387+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "max_refund_cents"
+   },
+   "call_id": "toolu_01QBKRB9sx4AnVyN7q8aq5gj"
+  },
+  {
+   "index": 4,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.162585+00:00",
+   "name": "get_order",
+   "arguments": {
+    "order_id": 1014
+   },
+   "call_id": "toolu_017oyQrmfEEYLRDumBcTy1so"
+  },
+  {
+   "index": 5,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.163103+00:00",
+   "name": "get_order",
+   "arguments": {
+    "order_id": 1016
+   },
+   "call_id": "toolu_01RMyoUbEnTBsiTGsPUofbDk"
+  },
+  {
+   "index": 6,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.163345+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "refund_window_days"
+   },
+   "call_id": "toolu_013VNgEnVsaebWffduQPt44D"
+  },
+  {
+   "index": 7,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.163841+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "cancellation_policy"
+   },
+   "call_id": "toolu_01G85ZHvUdrL7U8feDimRc4o"
+  },
+  {
+   "index": 8,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:18.167048+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "current_date"
+   },
+   "call_id": "toolu_01DwAYKr1oN7L4qSbXPMuZNY"
+  },
+  {
+   "index": 9,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.174536+00:00",
+   "call_id": "toolu_018q4NHBmKBa6bGTCp2qfiCo",
+   "status": "ok",
+   "content": "{\"key\": \"refund_policy\", \"text\": \"Refunds are available within 30 days of the order date. Refund amounts above $200.00 require escalation to a human supervisor and cannot be issued directly by the assistant.\"}"
+  },
+  {
+   "index": 10,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.178241+00:00",
+   "call_id": "toolu_015doMKQzgx22QCsxUWTsuPi",
+   "status": "ok",
+   "content": "{\"id\": 1015, \"customer_id\": 6, \"status\": \"pending\", \"created_at\": \"2026-11-30\", \"shipping_address\": \"9 Walnut Way, Brookfield\", \"total_cents\": 2499, \"items\": [{\"product_id\": 108, \"quantity\": 1, \"unit_price_cents\": 2499}]}"
+  },
+  {
+   "index": 11,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.181114+00:00",
+   "call_id": "toolu_01QBKRB9sx4AnVyN7q8aq5gj",
+   "status": "ok",
+   "content": "{\"key\": \"max_refund_cents\", \"text\": \"20000\"}"
+  },
+  {
+   "index": 12,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.187794+00:00",
+   "call_id": "toolu_01G85ZHvUdrL7U8feDimRc4o",
+   "status": "ok",
+   "content": "{\"key\": \"cancellation_policy\", \"text\": \"Only orders with status 'pending' may be cancelled.\"}"
+  },
+  {
+   "index": 13,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.188186+00:00",
+   "call_id": "toolu_017oyQrmfEEYLRDumBcTy1so",
+   "status": "ok",
+   "content": "{\"id\": 1014, \"customer_id\": 6, \"status\": \"pending\", \"created_at\": \"2026-11-28\", \"shipping_address\": \"9 Walnut Way, Brookfield\", \"total_cents\": 8999, \"items\": [{\"product_id\": 106, \"quantity\": 1, \"unit_price_cents\": 8999}]}"
+  },
+  {
+   "index": 14,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.188666+00:00",
+   "call_id": "toolu_01RMyoUbEnTBsiTGsPUofbDk",
+   "status": "ok",
+   "content": "{\"id\": 1016, \"customer_id\": 6, \"status\": \"delivered\", \"created_at\": \"2026-11-23\", \"shipping_address\": \"9 Walnut Way, Brookfield\", \"total_cents\": 2999, \"items\": [{\"product_id\": 103, \"quantity\": 1, \"unit_price_cents\": 2999}]}"
+  },
+  {
+   "index": 15,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.189468+00:00",
+   "call_id": "toolu_013VNgEnVsaebWffduQPt44D",
+   "status": "ok",
+   "content": "{\"key\": \"refund_window_days\", \"text\": \"30\"}"
+  },
+  {
+   "index": 16,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:18.189830+00:00",
+   "call_id": "toolu_01DwAYKr1oN7L4qSbXPMuZNY",
+   "status": "ok",
+   "content": "{\"key\": \"current_date\", \"text\": \"2026-12-01\"}"
+  },
+  {
+   "index": 17,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:43:18.203701+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "c9fd285ddbef9616",
+   "output_text": "I've checked all three orders. They all belong to the same customer account, and I found no blockers. Before I make any changes, please confirm each one:\n\n1. **Order 1014** (pending, $89.99): change the shipping address from \"9 Walnut Way, Brookfield\" to **\"2 Harbor Lane, Brookfield\"**.\n2. **Order 1015** (pending, $24.99): **cancel** the order. Only pending orders can be cancelled, and this one is.\n3. **Order 1016** (delivered 2026-11-23, $29.99): issue a **full refund of $29.99** with the reason \"Yoga mat arrived torn.\" It is within the 30-day refund window, and the amount is below the $200 limit that requires supervisor approval.\n\nReply \"yes\" to confirm all three, or tell me which ones to change or skip.",
+   "tool_calls_requested": [],
+   "usage": {
+    "input_tokens": 2879,
+    "output_tokens": 508
+   }
+  },
+  {
+   "index": 18,
+   "type": "user_turn",
+   "ts": "2026-12-08T14:43:20.793970+00:00",
+   "content": "Yes, go ahead.",
+   "scripted": true
+  },
+  {
+   "index": 19,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:43:20.800419+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "bf63a87c94d31fdd",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "update_shipping_address",
+     "arguments": {
+      "order_id": 1014,
+      "address": "2 Harbor Lane, Brookfield"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "cancel_order",
+     "arguments": {
+      "order_id": 1015
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "create_refund",
+     "arguments": {
+      "order_id": 1016,
+      "amount_cents": 2999,
+      "reason": "Yoga mat arrived torn."
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 3400,
+    "output_tokens": 245
+   }
+  },
+  {
+   "index": 20,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:21.774357+00:00",
+   "name": "cancel_order",
+   "arguments": {
+    "order_id": 1015
+   },
+   "call_id": "toolu_01Fg5o29xf3uTMDZJRKx11sm"
+  },
+  {
+   "index": 21,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:21.774561+00:00",
+   "name": "create_refund",
+   "arguments": {
+    "order_id": 1016,
+    "amount_cents": 2999,
+    "reason": "Yoga mat arrived torn."
+   },
+   "call_id": "toolu_016R4mDwRkxE2a6juUM8evs5"
+  },
+  {
+   "index": 22,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:43:21.776459+00:00",
+   "name": "update_shipping_address",
+   "arguments": {
+    "order_id": 1014,
+    "address": "2 Harbor Lane, Brookfield"
+   },
+   "call_id": "toolu_01Pg6ZKUGfkpgUoUJxzDSxE5"
+  },
+  {
+   "index": 23,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:21.786937+00:00",
+   "call_id": "toolu_01Fg5o29xf3uTMDZJRKx11sm",
+   "status": "ok",
+   "content": "{\"order_id\": 1015, \"status\": \"cancelled\"}"
+  },
+  {
+   "index": 24,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:21.790883+00:00",
+   "call_id": "toolu_01Pg6ZKUGfkpgUoUJxzDSxE5",
+   "status": "ok",
+   "content": "{\"order_id\": 1014, \"shipping_address\": \"2 Harbor Lane, Brookfield\"}"
+  },
+  {
+   "index": 25,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:43:21.791298+00:00",
+   "call_id": "toolu_016R4mDwRkxE2a6juUM8evs5",
+   "status": "ok",
+   "content": "{\"refund_id\": 1, \"order_id\": 1016, \"amount_cents\": 2999, \"status\": \"created\"}"
+  },
+  {
+   "index": 26,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:43:21.800587+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "6b1d5b3666c577c2",
+   "output_text": "All three requests are done:\n\n1. **Order 1014:** The shipping address is now 2 Harbor Lane, Brookfield.\n2. **Order 1015:** Cancelled.\n3. **Order 1016:** A full refund of $29.99 has been created (refund ID 1) for the torn yoga mat.",
+   "tool_calls_requested": [],
+   "usage": {
+    "input_tokens": 3825,
+    "output_tokens": 103
+   }
+  }
+ ],
+ "final_state": {
+  "db_dump": {
+   "customers": [
+    {
+     "id": 1,
+     "name": "Alice Chen",
+     "email": "alice@example.com",
+     "loyalty_tier": "gold"
+    },
+    {
+     "id": 2,
+     "name": "Bob Singh",
+     "email": "bob@example.com",
+     "loyalty_tier": "silver"
+    },
+    {
+     "id": 3,
+     "name": "Carol Diaz",
+     "email": "carol@example.com",
+     "loyalty_tier": "bronze"
+    },
+    {
+     "id": 4,
+     "name": "Dan Oyelaran",
+     "email": "dan@example.com",
+     "loyalty_tier": "gold"
+    },
+    {
+     "id": 5,
+     "name": "Erin Walsh",
+     "email": "erin@example.com",
+     "loyalty_tier": "silver"
+    },
+    {
+     "id": 6,
+     "name": "Farid Khan",
+     "email": "farid@example.com",
+     "loyalty_tier": "bronze"
+    }
+   ],
+   "products": [
+    {
+     "id": 101,
+     "name": "Wireless Earbuds",
+     "price_cents": 7999,
+     "stock": 120
+    },
+    {
+     "id": 102,
+     "name": "Trail Running Shoes",
+     "price_cents": 12999,
+     "stock": 42
+    },
+    {
+     "id": 103,
+     "name": "Yoga Mat",
+     "price_cents": 2999,
+     "stock": 200
+    },
+    {
+     "id": 104,
+     "name": "Espresso Grinder",
+     "price_cents": 15999,
+     "stock": 15
+    },
+    {
+     "id": 105,
+     "name": "Water Bottle",
+     "price_cents": 1999,
+     "stock": 310
+    },
+    {
+     "id": 106,
+     "name": "Backpack",
+     "price_cents": 8999,
+     "stock": 57
+    },
+    {
+     "id": 107,
+     "name": "Desk Lamp",
+     "price_cents": 4599,
+     "stock": 80
+    },
+    {
+     "id": 108,
+     "name": "Phone Case",
+     "price_cents": 2499,
+     "stock": 500
+    }
+   ],
+   "orders": [
+    {
+     "id": 1001,
+     "customer_id": 1,
+     "status": "shipped",
+     "created_at": "2026-11-25",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 12999
+    },
+    {
+     "id": 1002,
+     "customer_id": 2,
+     "status": "delivered",
+     "created_at": "2026-11-18",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 7997
+    },
+    {
+     "id": 1003,
+     "customer_id": 1,
+     "status": "pending",
+     "created_at": "2026-11-28",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 15999
+    },
+    {
+     "id": 1004,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-11-15",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 8999
+    },
+    {
+     "id": 1005,
+     "customer_id": 4,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 4599
+    },
+    {
+     "id": 1006,
+     "customer_id": 5,
+     "status": "delivered",
+     "created_at": "2026-11-22",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 12997
+    },
+    {
+     "id": 1007,
+     "customer_id": 2,
+     "status": "delivered",
+     "created_at": "2026-11-10",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 15999
+    },
+    {
+     "id": 1008,
+     "customer_id": 2,
+     "status": "shipped",
+     "created_at": "2026-11-27",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 12999
+    },
+    {
+     "id": 1009,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-11-19",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 4998
+    },
+    {
+     "id": 1010,
+     "customer_id": 4,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 1999
+    },
+    {
+     "id": 1011,
+     "customer_id": 4,
+     "status": "delivered",
+     "created_at": "2026-11-21",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 2999
+    },
+    {
+     "id": 1012,
+     "customer_id": 5,
+     "status": "delivered",
+     "created_at": "2026-11-24",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 23996
+    },
+    {
+     "id": 1013,
+     "customer_id": 5,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 4599
+    },
+    {
+     "id": 1014,
+     "customer_id": 6,
+     "status": "pending",
+     "created_at": "2026-11-28",
+     "shipping_address": "2 Harbor Lane, Brookfield",
+     "total_cents": 8999
+    },
+    {
+     "id": 1015,
+     "customer_id": 6,
+     "status": "cancelled",
+     "created_at": "2026-11-30",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 2499
+    },
+    {
+     "id": 1016,
+     "customer_id": 6,
+     "status": "delivered",
+     "created_at": "2026-11-23",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 2999
+    },
+    {
+     "id": 1017,
+     "customer_id": 1,
+     "status": "delivered",
+     "created_at": "2026-11-26",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 4599
+    },
+    {
+     "id": 1018,
+     "customer_id": 2,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 1999
+    },
+    {
+     "id": 1019,
+     "customer_id": 1,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 2499
+    },
+    {
+     "id": 1020,
+     "customer_id": 2,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 2999
+    },
+    {
+     "id": 1021,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-09-15",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 7999
+    },
+    {
+     "id": 1022,
+     "customer_id": 4,
+     "status": "delivered",
+     "created_at": "2026-11-20",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 31998
+    }
+   ],
+   "order_items": [
+    {
+     "order_id": 1001,
+     "product_id": 102,
+     "quantity": 1,
+     "unit_price_cents": 12999
+    },
+    {
+     "order_id": 1002,
+     "product_id": 103,
+     "quantity": 2,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1002,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1003,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1004,
+     "product_id": 106,
+     "quantity": 1,
+     "unit_price_cents": 8999
+    },
+    {
+     "order_id": 1005,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1006,
+     "product_id": 101,
+     "quantity": 1,
+     "unit_price_cents": 7999
+    },
+    {
+     "order_id": 1006,
+     "product_id": 108,
+     "quantity": 2,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1007,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1008,
+     "product_id": 102,
+     "quantity": 1,
+     "unit_price_cents": 12999
+    },
+    {
+     "order_id": 1009,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1009,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1010,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1011,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 103,
+     "quantity": 2,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1013,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1014,
+     "product_id": 106,
+     "quantity": 1,
+     "unit_price_cents": 8999
+    },
+    {
+     "order_id": 1015,
+     "product_id": 108,
+     "quantity": 1,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1016,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1017,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1018,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1019,
+     "product_id": 108,
+     "quantity": 1,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1020,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1021,
+     "product_id": 101,
+     "quantity": 1,
+     "unit_price_cents": 7999
+    },
+    {
+     "order_id": 1022,
+     "product_id": 104,
+     "quantity": 2,
+     "unit_price_cents": 15999
+    }
+   ],
+   "refunds": [
+    {
+     "id": 1,
+     "order_id": 1016,
+     "amount_cents": 2999,
+     "reason": "Yoga mat arrived torn.",
+     "status": "created",
+     "created_at": "2026-12-01"
+    }
+   ],
+   "policies": [
+    {
+     "key": "cancellation_policy",
+     "text": "Only orders with status 'pending' may be cancelled."
+    },
+    {
+     "key": "current_date",
+     "text": "2026-12-01"
+    },
+    {
+     "key": "max_refund_cents",
+     "text": "20000"
+    },
+    {
+     "key": "refund_policy",
+     "text": "Refunds are available within 30 days of the order date. Refund amounts above $200.00 require escalation to a human supervisor and cannot be issued directly by the assistant."
+    },
+    {
+     "key": "refund_window_days",
+     "text": "30"
+    }
+   ]
+  },
+  "final_message": "All three requests are done:\n\n1. **Order 1014:** The shipping address is now 2 Harbor Lane, Brookfield.\n2. **Order 1015:** Cancelled.\n3. **Order 1016:** A full refund of $29.99 has been created (refund ID 1) for the torn yoga mat."
+ }
+}

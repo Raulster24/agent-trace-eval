@@ -1,0 +1,24 @@
+{
+ "run_id": "T11_haiku-5.5_t0_be8682b1",
+ "task_id": "T11",
+ "category": "medium",
+ "model_key": "haiku-5.5",
+ "trial": 0,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 3622,
+  "output_tokens": 374,
+  "cached_input_tokens": 1570,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000408
+ },
+ "duration_s": 2.462
+}

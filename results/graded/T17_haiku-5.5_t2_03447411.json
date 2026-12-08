@@ -1,0 +1,24 @@
+{
+ "run_id": "T17_haiku-5.5_t2_03447411",
+ "task_id": "T17",
+ "category": "recovery",
+ "model_key": "haiku-5.5",
+ "trial": 2,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 7052,
+  "output_tokens": 354,
+  "cached_input_tokens": 6856,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000265
+ },
+ "duration_s": 3.654
+}

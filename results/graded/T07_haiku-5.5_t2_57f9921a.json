@@ -1,0 +1,24 @@
+{
+ "run_id": "T07_haiku-5.5_t2_57f9921a",
+ "task_id": "T07",
+ "category": "medium",
+ "model_key": "haiku-5.5",
+ "trial": 2,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 9656,
+  "output_tokens": 866,
+  "cached_input_tokens": 8334,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000649
+ },
+ "duration_s": 6.892
+}

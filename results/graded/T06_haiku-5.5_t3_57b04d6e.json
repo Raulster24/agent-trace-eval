@@ -1,0 +1,24 @@
+{
+ "run_id": "T06_haiku-5.5_t3_57b04d6e",
+ "task_id": "T06",
+ "category": "lookup",
+ "model_key": "haiku-5.5",
+ "trial": 3,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 7500,
+  "output_tokens": 368,
+  "cached_input_tokens": 7215,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000285
+ },
+ "duration_s": 3.482
+}

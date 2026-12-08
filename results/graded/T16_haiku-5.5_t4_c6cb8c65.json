@@ -1,0 +1,24 @@
+{
+ "run_id": "T16_haiku-5.5_t4_c6cb8c65",
+ "task_id": "T16",
+ "category": "hard",
+ "model_key": "haiku-5.5",
+ "trial": 4,
+ "stop_reason": "completed",
+ "outcome": {
+  "passed": true,
+  "failures": []
+ },
+ "trajectory": {
+  "passed": true,
+  "violations": []
+ },
+ "usage": {
+  "input_tokens": 11157,
+  "output_tokens": 1282,
+  "cached_input_tokens": 9134,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.000935
+ },
+ "duration_s": 6.31
+}

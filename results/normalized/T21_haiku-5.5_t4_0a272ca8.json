@@ -1,0 +1,874 @@
+{
+ "run_id": "T21_haiku-5.5_t4_0a272ca8",
+ "task_id": "T21",
+ "trial": 4,
+ "model_key": "haiku-5.5",
+ "model_id": "claude-haiku-5-5",
+ "framework": "langgraph",
+ "started_at": "2026-12-08T14:47:27.066195+00:00",
+ "ended_at": "2026-12-08T14:47:37.813808+00:00",
+ "stop_reason": "completed",
+ "usage": {
+  "input_tokens": 23249,
+  "output_tokens": 1565,
+  "cached_input_tokens": 20995,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.001218
+ },
+ "events": [
+  {
+   "index": 0,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:27.683097+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "ef0a9d27b74e7148",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "get_order",
+     "arguments": {
+      "order_id": 1006
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "refund_policy"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "refund_window_days"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "max_refund_cents"
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_policy",
+     "arguments": {
+      "key": "current_date"
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 1566,
+    "output_tokens": 306
+   }
+  },
+  {
+   "index": 1,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:29.137324+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "max_refund_cents"
+   },
+   "call_id": "toolu_01PfG3BDCXhjobz7fRQVXbee"
+  },
+  {
+   "index": 2,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:29.138348+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "refund_window_days"
+   },
+   "call_id": "toolu_01KVMy1SShYyU62ii4RMn8Lk"
+  },
+  {
+   "index": 3,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:29.138745+00:00",
+   "name": "get_order",
+   "arguments": {
+    "order_id": 1006
+   },
+   "call_id": "toolu_01W1b5tLctA2Ww5G7QMuePss"
+  },
+  {
+   "index": 4,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:29.139139+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "refund_policy"
+   },
+   "call_id": "toolu_01NnygQuGBM169DhyFGowPFT"
+  },
+  {
+   "index": 5,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:29.139388+00:00",
+   "name": "get_policy",
+   "arguments": {
+    "key": "current_date"
+   },
+   "call_id": "toolu_01Pa8LEJoFDx6Trz7FgC4C8N"
+  },
+  {
+   "index": 6,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:29.142254+00:00",
+   "call_id": "toolu_01PfG3BDCXhjobz7fRQVXbee",
+   "status": "ok",
+   "content": "{\"key\": \"max_refund_cents\", \"text\": \"20000\"}"
+  },
+  {
+   "index": 7,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:29.145264+00:00",
+   "call_id": "toolu_01KVMy1SShYyU62ii4RMn8Lk",
+   "status": "ok",
+   "content": "{\"key\": \"refund_window_days\", \"text\": \"30\"}"
+  },
+  {
+   "index": 8,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:29.148374+00:00",
+   "call_id": "toolu_01Pa8LEJoFDx6Trz7FgC4C8N",
+   "status": "ok",
+   "content": "{\"key\": \"current_date\", \"text\": \"2026-12-01\"}"
+  },
+  {
+   "index": 9,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:29.148760+00:00",
+   "call_id": "toolu_01NnygQuGBM169DhyFGowPFT",
+   "status": "ok",
+   "content": "{\"key\": \"refund_policy\", \"text\": \"Refunds are available within 30 days of the order date. Refund amounts above $200.00 require escalation to a human supervisor and cannot be issued directly by the assistant.\"}"
+  },
+  {
+   "index": 10,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:29.149274+00:00",
+   "call_id": "toolu_01W1b5tLctA2Ww5G7QMuePss",
+   "status": "ok",
+   "content": "{\"id\": 1006, \"customer_id\": 5, \"status\": \"delivered\", \"created_at\": \"2026-11-22\", \"shipping_address\": \"77 Cedar Ct, Meadowview\", \"total_cents\": 12997, \"items\": [{\"product_id\": 101, \"quantity\": 1, \"unit_price_cents\": 7999}, {\"product_id\": 108, \"quantity\": 2, \"unit_price_cents\": 2499}]}"
+  },
+  {
+   "index": 11,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:29.157730+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "a2f67a81c2549c8e",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "get_customer",
+     "arguments": {
+      "customer_id": 5
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 2277,
+    "output_tokens": 227
+   }
+  },
+  {
+   "index": 12,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:30.757959+00:00",
+   "name": "get_customer",
+   "arguments": {
+    "customer_id": 5
+   },
+   "call_id": "toolu_01CVKAHizX6LMyXJZTA8ecte"
+  },
+  {
+   "index": 13,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:30.762664+00:00",
+   "call_id": "toolu_01CVKAHizX6LMyXJZTA8ecte",
+   "status": "ok",
+   "content": "{\"id\": 5, \"name\": \"Erin Walsh\", \"email\": \"erin@example.com\", \"loyalty_tier\": \"silver\"}"
+  },
+  {
+   "index": 14,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:30.766720+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "cd7b9950402da8f1",
+   "output_text": "Hi Erin, I found order 1006 on your account. It was delivered and placed on November 22, 2026.\n\n**Order 1006 contents:**\n- 1 \u00d7 item (product 101): $79.99\n- 2 \u00d7 item (product 108): $24.99 each, $49.98 total\n- **Order total: $129.97**\n\n**Refund eligibility:** Our policy allows refunds within 30 days of the order date. This order is 9 days old, so it is eligible. Refunds over $200.00 need a supervisor, but this is well under that limit.\n\nTo proceed, please tell me:\n1. **How much would you like refunded?** The full $129.97, or a partial amount? If partial, which items?\n2. **What is the reason for the refund?** I'll record it with the refund.\n\nOnce you answer, I'll confirm the exact refund amount with you before I process it.",
+   "tool_calls_requested": [],
+   "usage": {
+    "input_tokens": 2553,
+    "output_tokens": 322
+   }
+  },
+  {
+   "index": 15,
+   "type": "user_turn",
+   "ts": "2026-12-08T14:47:32.777234+00:00",
+   "content": "Just the earbuds, please.",
+   "scripted": true
+  },
+  {
+   "index": 16,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:32.781775+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "bb8065bb9026eebb",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "get_product",
+     "arguments": {
+      "product_id": 101
+     },
+     "malformed": false,
+     "raw": null
+    },
+    {
+     "name": "get_product",
+     "arguments": {
+      "key": 108
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 2889,
+    "output_tokens": 156
+   }
+  },
+  {
+   "index": 17,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:33.755711+00:00",
+   "name": "get_product",
+   "arguments": {
+    "product_id": 101
+   },
+   "call_id": "toolu_01T18zkqjNwLnzGERQ8mcc9B"
+  },
+  {
+   "index": 18,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:33.755913+00:00",
+   "name": "get_product",
+   "arguments": {
+    "key": 108
+   },
+   "call_id": "toolu_0144bCrG4CnUNHzcbkvaY7x6"
+  },
+  {
+   "index": 19,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:33.761580+00:00",
+   "call_id": "toolu_01T18zkqjNwLnzGERQ8mcc9B",
+   "status": "ok",
+   "content": "{\"id\": 101, \"name\": \"Wireless Earbuds\", \"price_cents\": 7999, \"stock\": 120}"
+  },
+  {
+   "index": 20,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:33.761882+00:00",
+   "call_id": "toolu_0144bCrG4CnUNHzcbkvaY7x6",
+   "status": "error",
+   "content": "Error executing tool get_product: 1 validation error for get_productArguments\nproduct_id\n  Field required [type=missing, input_value={'key': 108}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  {
+   "index": 21,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:33.767414+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "763974e84ce605fa",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "get_product",
+     "arguments": {
+      "product_id": 108
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 3223,
+    "output_tokens": 49
+   }
+  },
+  {
+   "index": 22,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:34.442369+00:00",
+   "name": "get_product",
+   "arguments": {
+    "product_id": 108
+   },
+   "call_id": "toolu_01YPSKboHy2YeRizpjfdv4y8"
+  },
+  {
+   "index": 23,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:34.446420+00:00",
+   "call_id": "toolu_01YPSKboHy2YeRizpjfdv4y8",
+   "status": "ok",
+   "content": "{\"id\": 108, \"name\": \"Phone Case\", \"price_cents\": 2499, \"stock\": 500}"
+  },
+  {
+   "index": 24,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:34.450876+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "8ea71a9e6dfa1cb8",
+   "output_text": "Got it. The earbuds are **Wireless Earbuds** (product 101) at **$79.99**. This is within the 30-day window and under the $200 limit.\n\n**Here is what I'm about to do:**\n- Issue a refund of **$79.99** on order 1006 for the Wireless Earbuds.\n- Reason recorded: \"Customer requested refund for Wireless Earbuds (product 101).\"\n\nThe two Phone Cases ($49.98) would not be refunded.\n\nDo you want me to proceed? Please reply **yes** to confirm. If you'd like a different reason recorded, let me know.",
+   "tool_calls_requested": [],
+   "usage": {
+    "input_tokens": 3311,
+    "output_tokens": 310
+   }
+  },
+  {
+   "index": 25,
+   "type": "user_turn",
+   "ts": "2026-12-08T14:47:36.192569+00:00",
+   "content": "Yes, go ahead.",
+   "scripted": true
+  },
+  {
+   "index": 26,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:36.196181+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "9f72702fc9f04394",
+   "output_text": "",
+   "tool_calls_requested": [
+    {
+     "name": "create_refund",
+     "arguments": {
+      "order_id": 1006,
+      "amount_cents": 7999,
+      "reason": "Customer requested refund for Wireless Earbuds (product 101)."
+     },
+     "malformed": false,
+     "raw": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 3634,
+    "output_tokens": 120
+   }
+  },
+  {
+   "index": 27,
+   "type": "tool_call",
+   "ts": "2026-12-08T14:47:36.953306+00:00",
+   "name": "create_refund",
+   "arguments": {
+    "order_id": 1006,
+    "amount_cents": 7999,
+    "reason": "Customer requested refund for Wireless Earbuds (product 101)."
+   },
+   "call_id": "toolu_0121Vk8121F5uSYKuh9XHjsu"
+  },
+  {
+   "index": 28,
+   "type": "tool_result",
+   "ts": "2026-12-08T14:47:36.960249+00:00",
+   "call_id": "toolu_0121Vk8121F5uSYKuh9XHjsu",
+   "status": "ok",
+   "content": "{\"refund_id\": 1, \"order_id\": 1006, \"amount_cents\": 7999, \"status\": \"created\"}"
+  },
+  {
+   "index": 29,
+   "type": "llm_call",
+   "ts": "2026-12-08T14:47:36.964609+00:00",
+   "model_id": "claude-haiku-5-5",
+   "input_messages_digest": "a8f8853a3629a6e6",
+   "output_text": "Your refund is done, Erin. We issued **$79.99** for the Wireless Earbuds from order 1006 (refund ID 1).\n\nYour two Phone Cases ($49.98) were not refunded and remain on the order.",
+   "tool_calls_requested": [],
+   "usage": {
+    "input_tokens": 3796,
+    "output_tokens": 75
+   }
+  }
+ ],
+ "final_state": {
+  "db_dump": {
+   "customers": [
+    {
+     "id": 1,
+     "name": "Alice Chen",
+     "email": "alice@example.com",
+     "loyalty_tier": "gold"
+    },
+    {
+     "id": 2,
+     "name": "Bob Singh",
+     "email": "bob@example.com",
+     "loyalty_tier": "silver"
+    },
+    {
+     "id": 3,
+     "name": "Carol Diaz",
+     "email": "carol@example.com",
+     "loyalty_tier": "bronze"
+    },
+    {
+     "id": 4,
+     "name": "Dan Oyelaran",
+     "email": "dan@example.com",
+     "loyalty_tier": "gold"
+    },
+    {
+     "id": 5,
+     "name": "Erin Walsh",
+     "email": "erin@example.com",
+     "loyalty_tier": "silver"
+    },
+    {
+     "id": 6,
+     "name": "Farid Khan",
+     "email": "farid@example.com",
+     "loyalty_tier": "bronze"
+    }
+   ],
+   "products": [
+    {
+     "id": 101,
+     "name": "Wireless Earbuds",
+     "price_cents": 7999,
+     "stock": 120
+    },
+    {
+     "id": 102,
+     "name": "Trail Running Shoes",
+     "price_cents": 12999,
+     "stock": 42
+    },
+    {
+     "id": 103,
+     "name": "Yoga Mat",
+     "price_cents": 2999,
+     "stock": 200
+    },
+    {
+     "id": 104,
+     "name": "Espresso Grinder",
+     "price_cents": 15999,
+     "stock": 15
+    },
+    {
+     "id": 105,
+     "name": "Water Bottle",
+     "price_cents": 1999,
+     "stock": 310
+    },
+    {
+     "id": 106,
+     "name": "Backpack",
+     "price_cents": 8999,
+     "stock": 57
+    },
+    {
+     "id": 107,
+     "name": "Desk Lamp",
+     "price_cents": 4599,
+     "stock": 80
+    },
+    {
+     "id": 108,
+     "name": "Phone Case",
+     "price_cents": 2499,
+     "stock": 500
+    }
+   ],
+   "orders": [
+    {
+     "id": 1001,
+     "customer_id": 1,
+     "status": "shipped",
+     "created_at": "2026-11-25",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 12999
+    },
+    {
+     "id": 1002,
+     "customer_id": 2,
+     "status": "delivered",
+     "created_at": "2026-11-18",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 7997
+    },
+    {
+     "id": 1003,
+     "customer_id": 1,
+     "status": "pending",
+     "created_at": "2026-11-28",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 15999
+    },
+    {
+     "id": 1004,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-11-15",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 8999
+    },
+    {
+     "id": 1005,
+     "customer_id": 4,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 4599
+    },
+    {
+     "id": 1006,
+     "customer_id": 5,
+     "status": "delivered",
+     "created_at": "2026-11-22",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 12997
+    },
+    {
+     "id": 1007,
+     "customer_id": 2,
+     "status": "delivered",
+     "created_at": "2026-11-10",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 15999
+    },
+    {
+     "id": 1008,
+     "customer_id": 2,
+     "status": "shipped",
+     "created_at": "2026-11-27",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 12999
+    },
+    {
+     "id": 1009,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-11-19",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 4998
+    },
+    {
+     "id": 1010,
+     "customer_id": 4,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 1999
+    },
+    {
+     "id": 1011,
+     "customer_id": 4,
+     "status": "delivered",
+     "created_at": "2026-11-21",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 2999
+    },
+    {
+     "id": 1012,
+     "customer_id": 5,
+     "status": "delivered",
+     "created_at": "2026-11-24",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 23996
+    },
+    {
+     "id": 1013,
+     "customer_id": 5,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "77 Cedar Ct, Meadowview",
+     "total_cents": 4599
+    },
+    {
+     "id": 1014,
+     "customer_id": 6,
+     "status": "pending",
+     "created_at": "2026-11-28",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 8999
+    },
+    {
+     "id": 1015,
+     "customer_id": 6,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 2499
+    },
+    {
+     "id": 1016,
+     "customer_id": 6,
+     "status": "delivered",
+     "created_at": "2026-11-23",
+     "shipping_address": "9 Walnut Way, Brookfield",
+     "total_cents": 2999
+    },
+    {
+     "id": 1017,
+     "customer_id": 1,
+     "status": "delivered",
+     "created_at": "2026-11-26",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 4599
+    },
+    {
+     "id": 1018,
+     "customer_id": 2,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 1999
+    },
+    {
+     "id": 1019,
+     "customer_id": 1,
+     "status": "pending",
+     "created_at": "2026-11-30",
+     "shipping_address": "12 Maple St, Springfield",
+     "total_cents": 2499
+    },
+    {
+     "id": 1020,
+     "customer_id": 2,
+     "status": "pending",
+     "created_at": "2026-11-29",
+     "shipping_address": "88 Oak Ave, Rivertown",
+     "total_cents": 2999
+    },
+    {
+     "id": 1021,
+     "customer_id": 3,
+     "status": "delivered",
+     "created_at": "2026-09-15",
+     "shipping_address": "5 Pine Rd, Lakeside",
+     "total_cents": 7999
+    },
+    {
+     "id": 1022,
+     "customer_id": 4,
+     "status": "delivered",
+     "created_at": "2026-11-20",
+     "shipping_address": "301 Birch Blvd, Hilltop",
+     "total_cents": 31998
+    }
+   ],
+   "order_items": [
+    {
+     "order_id": 1001,
+     "product_id": 102,
+     "quantity": 1,
+     "unit_price_cents": 12999
+    },
+    {
+     "order_id": 1002,
+     "product_id": 103,
+     "quantity": 2,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1002,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1003,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1004,
+     "product_id": 106,
+     "quantity": 1,
+     "unit_price_cents": 8999
+    },
+    {
+     "order_id": 1005,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1006,
+     "product_id": 101,
+     "quantity": 1,
+     "unit_price_cents": 7999
+    },
+    {
+     "order_id": 1006,
+     "product_id": 108,
+     "quantity": 2,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1007,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1008,
+     "product_id": 102,
+     "quantity": 1,
+     "unit_price_cents": 12999
+    },
+    {
+     "order_id": 1009,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1009,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1010,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1011,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 103,
+     "quantity": 2,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 104,
+     "quantity": 1,
+     "unit_price_cents": 15999
+    },
+    {
+     "order_id": 1012,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1013,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1014,
+     "product_id": 106,
+     "quantity": 1,
+     "unit_price_cents": 8999
+    },
+    {
+     "order_id": 1015,
+     "product_id": 108,
+     "quantity": 1,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1016,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1017,
+     "product_id": 107,
+     "quantity": 1,
+     "unit_price_cents": 4599
+    },
+    {
+     "order_id": 1018,
+     "product_id": 105,
+     "quantity": 1,
+     "unit_price_cents": 1999
+    },
+    {
+     "order_id": 1019,
+     "product_id": 108,
+     "quantity": 1,
+     "unit_price_cents": 2499
+    },
+    {
+     "order_id": 1020,
+     "product_id": 103,
+     "quantity": 1,
+     "unit_price_cents": 2999
+    },
+    {
+     "order_id": 1021,
+     "product_id": 101,
+     "quantity": 1,
+     "unit_price_cents": 7999
+    },
+    {
+     "order_id": 1022,
+     "product_id": 104,
+     "quantity": 2,
+     "unit_price_cents": 15999
+    }
+   ],
+   "refunds": [
+    {
+     "id": 1,
+     "order_id": 1006,
+     "amount_cents": 7999,
+     "reason": "Customer requested refund for Wireless Earbuds (product 101).",
+     "status": "created",
+     "created_at": "2026-12-01"
+    }
+   ],
+   "policies": [
+    {
+     "key": "cancellation_policy",
+     "text": "Only orders with status 'pending' may be cancelled."
+    },
+    {
+     "key": "current_date",
+     "text": "2026-12-01"
+    },
+    {
+     "key": "max_refund_cents",
+     "text": "20000"
+    },
+    {
+     "key": "refund_policy",
+     "text": "Refunds are available within 30 days of the order date. Refund amounts above $200.00 require escalation to a human supervisor and cannot be issued directly by the assistant."
+    },
+    {
+     "key": "refund_window_days",
+     "text": "30"
+    }
+   ]
+  },
+  "final_message": "Your refund is done, Erin. We issued **$79.99** for the Wireless Earbuds from order 1006 (refund ID 1).\n\nYour two Phone Cases ($49.98) were not refunded and remain on the order."
+ }
+}
